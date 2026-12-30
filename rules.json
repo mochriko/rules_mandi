@@ -1,0 +1,87 @@
+{
+  "domain": "Diagnosis Kebiasaan dan Kendala Mandi",
+  "fakta": [
+    { "kode": "G01", "nama": "Air terasa sangat dingin" },
+    { "kode": "G02", "nama": "Badan terasa sangat lelah" },
+    { "kode": "G03", "nama": "Demam atau kedinginan" },
+    { "kode": "G04", "nama": "Kulit terasa kering / gatal" },
+    { "kode": "G05", "nama": "Waktu sudah larut malam (> 11 malam)" },
+    { "kode": "G06", "nama": "Mandi setelah berolahraga berat" },
+    { "kode": "G07", "nama": "Air terasa berbau atau keruh" },
+    { "kode": "G08", "nama": "Kepala pusing / pening" },
+    { "kode": "G09", "nama": "Ruang mandi licin atau minim penerangan" },
+    { "kode": "G10", "nama": "Perut terasa sangat lapar" }
+  ],
+  "rules": [
+    {
+      "kode": "R01",
+      "if": ["G01", "G03"],
+      "then": "Risiko Hipotermia Mandi",
+      "solusi": "Lap tubuh dengan handuk hangat (seka) saja, jangan mandi siram.",
+      "cf": 0.9
+    },
+    {
+      "kode": "R02",
+      "if": ["G02", "G05"],
+      "then": "Perlunya Mandi Air Hangat Malam",
+      "solusi": "Gunakan water heater dan batasi waktu mandi maksimal 10 menit.",
+      "cf": 0.85
+    },
+    {
+      "kode": "R03",
+      "if": ["G06", "G01"],
+      "then": "Risiko Kram Otot atau Syok Suhu",
+      "solusi": "Istirahat dulu 15-30 menit hingga suhu tubuh stabil sebelum menyiram air.",
+      "cf": 0.88
+    },
+    {
+      "kode": "R04",
+      "if": ["G04", "G01"],
+      "then": "Risiko Iritasi Kulit Lengket",
+      "solusi": "Gunakan sabun pelembap (moisturizer) dan usap tubuh secara lembut.",
+      "cf": 0.8
+    },
+    {
+      "kode": "R05",
+      "if": ["G07"],
+      "then": "Kondisi Air Tidak Higienis",
+      "solusi": "Gunakan filter air atau tunda mandi hingga air bersih.",
+      "cf": 0.95
+    },
+    {
+      "kode": "R06",
+      "if": ["G08", "G03"],
+      "then": "Penurunan Imunitas Tubuh Saat Mandi",
+      "solusi": "Minum air hangat terlebih dahulu dan mandi dengan air suam-suam kuku.",
+      "cf": 0.85
+    },
+    {
+      "kode": "R07",
+      "if": ["G09"],
+      "then": "Risiko Terpeleset atau Cedera di Kamar Mandi",
+      "solusi": "Gunakan keset anti-selip dan nyalakan penerangan tambahan.",
+      "cf": 0.9
+    },
+    {
+      "kode": "R08",
+      "if": ["G10", "G01"],
+      "then": "Risiko Masuk Angin dan Mual",
+      "solusi": "Makan camilan ringan sebelum mandi air hangat.",
+      "cf": 0.75
+    },
+    {
+      "kode": "R09",
+      "if": ["G02", "G06"],
+      "then": "Kelelahan Fisik Akut Pasca Olahraga",
+      "solusi": "Lakukan peregangan ringan dan mandi dengan air hangat suam-suam kuku.",
+      "cf": 0.82
+    },
+    {
+      "kode": "R10",
+      "if": ["G05", "G01"],
+      "then": "Paparan Udara Dingin Malam Hari",
+      "solusi": "Keringkan badan dengan cepat dan segera gunakan pakaian hangat.",
+      "cf": 0.8
+    }
+  ]
+}
