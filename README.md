@@ -1,0 +1,2 @@
+# rules_mandi
+mandi
